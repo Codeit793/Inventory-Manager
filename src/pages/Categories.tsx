@@ -1,0 +1,194 @@
+import { useEffect, useState } from 'react';
+import { Plus, Edit2, Trash2, Tags } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogClose,
+} from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
+import { categoriesAPI, productsAPI } from '@/lib/api';
+import type { Category, Product } from '@/types';
+
+export function Categories() {
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
+  const [formData, setFormData] = useState({ name: '', description: '' });
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  async function loadData() {
+    try {
+      setLoading(true);
+      const [categoriesRes, productsRes] = await Promise.all([
+        categoriesAPI.getAll(),
+        productsAPI.getAll(),
+      ]);
+      setCategories(categoriesRes.data);
+      setProducts(productsRes.data);
+    } catch (error) {
+      console.error('Failed to load data:', error);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function getProductCount(categoryId: number) {
+    return products.filter(p => p.category_id === categoryId).length;
+  }
+
+  function handleEdit(category: Category) {
+    setEditingCategory(category);
+    setFormData({ name: category.name, description: category.description || '' });
+    setIsDialogOpen(true);
+  }
+
+  function handleAdd() {
+    setEditingCategory(null);
+    setFormData({ name: '', description: '' });
+    setIsDialogOpen(true);
+  }
+
+  async function handleSave() {
+    try {
+      if (editingCategory) {
+        await categoriesAPI.update(editingCategory.id, formData);
+      } else {
+        await categoriesAPI.create(formData);
+      }
+      setIsDialogOpen(false);
+      loadData();
+    } catch (error) {
+      console.error('Failed to save category:', error);
+      alert('Failed to save category: ' + (error as Error).message);
+    }
+  }
+
+  async function handleDelete(id: number) {
+    if (!confirm('Are you sure you want to delete this category?')) return;
+    try {
+      await categoriesAPI.delete(id);
+      loadData();
+    } catch (error) {
+      console.error('Failed to delete category:', error);
+      alert('Failed to delete category: ' + (error as Error).message);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900">Categories</h1>
+          <p className="text-slate-500 mt-1">Manage product categories</p>
+        </div>
+        <Button onClick={handleAdd} className="bg-emerald-600 hover:bg-emerald-700">
+          <Plus className="w-4 h-4 mr-2" />
+          Add Category
+        </Button>
+      </div>
+
+      {/* Categories Grid */}
+      {loading ? (
+        <div className="flex items-center justify-center h-64">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-emerald-600"></div>
+        </div>
+      ) : categories.length === 0 ? (
+        <Card>
+          <CardContent className="flex flex-col items-center justify-center py-12">
+            <Tags className="w-16 h-16 text-slate-300 mb-4" />
+            <p className="text-slate-500 text-lg">No categories found</p>
+            <p className="text-slate-400 text-sm">Create your first category to get started</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {categories.map((category) => {
+            const productCount = getProductCount(category.id);
+            return (
+              <Card key={category.id} className="hover:shadow-md transition-shadow">
+                <CardContent className="p-6">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-3 mb-2">
+                        <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                          <Tags className="w-5 h-5 text-emerald-600" />
+                        </div>
+                        <div>
+                          <h3 className="font-semibold text-lg">{category.name}</h3>
+                          <p className="text-sm text-slate-500">
+                            {productCount} product{productCount !== 1 ? 's' : ''}
+                          </p>
+                        </div>
+                      </div>
+                      {category.description && (
+                        <p className="text-sm text-slate-500 mt-2 line-clamp-2">
+                          {category.description}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex gap-1">
+                      <Button variant="ghost" size="icon" onClick={() => handleEdit(category)}>
+                        <Edit2 className="w-4 h-4" />
+                      </Button>
+                      <Button variant="ghost" size="icon" onClick={() => handleDelete(category.id)}>
+                        <Trash2 className="w-4 h-4 text-red-500" />
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Add/Edit Dialog */}
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{editingCategory ? 'Edit Category' : 'Add New Category'}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="name">Category Name *</Label>
+              <Input
+                id="name"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                placeholder="Enter category name"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="description">Description</Label>
+              <Input
+                id="description"
+                value={formData.description}
+                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                placeholder="Enter category description"
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button onClick={handleSave} className="bg-emerald-600 hover:bg-emerald-700">
+              {editingCategory ? 'Update' : 'Create'} Category
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
