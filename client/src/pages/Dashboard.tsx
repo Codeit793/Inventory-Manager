@@ -192,7 +192,7 @@ export function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis type="number" />
                 <YAxis dataKey="name" type="category" width={120} tick={{ fontSize: 12 }} />
-                <Tooltip formatter={(value: number) => [value, 'Units Sold']} />
+                <Tooltip cursor={{ fill: 'rgba(0,0,0,0.04)' }} formatter={(value: number) => [value, 'Units Sold']} />
                 <Bar dataKey="total_sold" fill="#3b82f6" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>
