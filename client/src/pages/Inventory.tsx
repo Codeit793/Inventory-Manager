@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -275,6 +276,7 @@ export function Inventory() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Adjust Stock - {selectedProduct?.name}</DialogTitle>
+            <DialogDescription>Add, remove, or set the stock quantity for this product.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="flex items-center justify-between p-3 bg-slate-50 rounded-lg">
@@ -348,6 +350,7 @@ export function Inventory() {
         <DialogContent className="max-w-2xl">
           <DialogHeader>
             <DialogTitle>Stock History - {selectedProduct?.name}</DialogTitle>
+            <DialogDescription>View all inventory transactions for this product.</DialogDescription>
           </DialogHeader>
           <div className="overflow-x-auto max-h-96 overflow-y-auto">
             <table className="w-full">

@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -19,6 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { Combobox } from '@/components/ui/combobox';
 import { salesAPI, productsAPI } from '@/lib/api';
 import type { Sale, Product, SaleItem } from '@/types';
 
@@ -258,6 +260,7 @@ export function Sales() {
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>New Sale</DialogTitle>
+            <DialogDescription>Add products and complete the sale transaction.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             {/* Customer Info */}
@@ -283,18 +286,20 @@ export function Sales() {
             {/* Add Items */}
             <div className="space-y-2">
               <Label>Add Product</Label>
-              <Select onValueChange={addSaleItem}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select a product" />
-                </SelectTrigger>
-                <SelectContent>
-                  {products.filter(p => p.quantity > 0).map((product) => (
-                    <SelectItem key={product.id} value={String(product.id)}>
-                      {product.name} - ${product.selling_price.toFixed(2)} (Stock: {product.quantity})
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                options={products
+                  .filter(p => p.quantity > 0)
+                  .map(p => ({
+                    value: String(p.id),
+                    label: p.name,
+                    sublabel: `₹${p.selling_price.toFixed(2)} · Stock: ${p.quantity} ${p.unit}`,
+                  }))}
+                value=""
+                onValueChange={(v) => { if (v) addSaleItem(v); }}
+                placeholder="Search and select a product..."
+                searchPlaceholder="Type to search products..."
+                emptyText="No products available."
+              />
             </div>
 
             {/* Items List */}

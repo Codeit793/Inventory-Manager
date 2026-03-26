@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogFooter,
@@ -19,6 +20,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
+import { Combobox } from '@/components/ui/combobox';
 import { purchasesAPI, productsAPI } from '@/lib/api';
 import type { Purchase, Product, PurchaseItem } from '@/types';
 
@@ -309,6 +311,7 @@ export function Purchases() {
         <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>New Purchase Order</DialogTitle>
+            <DialogDescription>Add products and create a purchase order from your supplier.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             {/* Supplier Info */}
@@ -334,18 +337,18 @@ export function Purchases() {
             {/* Add Items */}
             <div className="space-y-2">
               <Label>Add Product</Label>
-              <Select onValueChange={addPurchaseItem}>
-                <SelectTrigger>
-                  <SelectValue placeholder="Select a product" />
-                </SelectTrigger>
-                <SelectContent>
-                  {products.map((product) => (
-                    <SelectItem key={product.id} value={String(product.id)}>
-                      {product.name} - Current cost: ${product.purchase_price.toFixed(2)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Combobox
+                options={products.map(p => ({
+                  value: String(p.id),
+                  label: p.name,
+                  sublabel: `Cost: ₹${p.purchase_price.toFixed(2)} · SKU: ${p.sku || 'N/A'}`,
+                }))}
+                value=""
+                onValueChange={(v) => { if (v) addPurchaseItem(v); }}
+                placeholder="Search and select a product..."
+                searchPlaceholder="Type to search products..."
+                emptyText="No products found."
+              />
             </div>
 
             {/* Items List */}
