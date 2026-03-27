@@ -13,6 +13,16 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -21,10 +31,12 @@ import {
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Combobox } from '@/components/ui/combobox';
+import { useToast } from '@/hooks/use-toast';
 import { salesAPI, productsAPI } from '@/lib/api';
 import type { Sale, Product, SaleItem } from '@/types';
 
 export function Sales() {
+  const { toast } = useToast();
   const [sales, setSales] = useState<Sale[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -32,6 +44,7 @@ export function Sales() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
   const [selectedSale, setSelectedSale] = useState<Sale | null>(null);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
   const [saleItems, setSaleItems] = useState<SaleItem[]>([]);
   const [formData, setFormData] = useState({
     customer_name: '',
@@ -82,16 +95,17 @@ export function Sales() {
       setIsViewDialogOpen(true);
     } catch (error) {
       console.error('Failed to load sale details:', error);
+      toast({ variant: 'destructive', title: 'Failed to load sale details' });
     }
   }
 
   async function handleSave() {
-    try {
-      if (saleItems.length === 0) {
-        alert('Please add at least one item');
-        return;
-      }
+    if (saleItems.length === 0) {
+      toast({ variant: 'destructive', title: 'Please add at least one item' });
+      return;
+    }
 
+    try {
       await salesAPI.create({
         customer_name: formData.customer_name,
         customer_phone: formData.customer_phone,
@@ -106,22 +120,26 @@ export function Sales() {
         })),
       });
 
+      toast({ title: 'Sale recorded successfully' });
       setIsDialogOpen(false);
       loadData();
     } catch (error) {
       console.error('Failed to create sale:', error);
-      alert('Failed to create sale: ' + (error as Error).message);
+      toast({ variant: 'destructive', title: 'Failed to create sale', description: (error as Error).message });
     }
   }
 
-  async function handleDelete(id: number) {
-    if (!confirm('Are you sure you want to delete this sale?')) return;
+  async function confirmDelete() {
+    if (deleteId === null) return;
     try {
-      await salesAPI.delete(id);
+      await salesAPI.delete(deleteId);
+      toast({ title: 'Sale deleted' });
       loadData();
     } catch (error) {
       console.error('Failed to delete sale:', error);
-      alert('Failed to delete sale: ' + (error as Error).message);
+      toast({ variant: 'destructive', title: 'Failed to delete sale', description: (error as Error).message });
+    } finally {
+      setDeleteId(null);
     }
   }
 
@@ -230,7 +248,7 @@ export function Sales() {
                       <td className="py-3 px-4">
                         <Badge variant="outline">{sale.items?.length || 0} items</Badge>
                       </td>
-                      <td className="py-3 px-4 font-medium">${sale.net_amount.toFixed(2)}</td>
+                      <td className="py-3 px-4 font-medium">₹{Number(sale.net_amount).toFixed(2)}</td>
                       <td className="py-3 px-4">
                         <Badge className="bg-emerald-100 text-emerald-800 capitalize">
                           {sale.payment_method}
@@ -241,7 +259,7 @@ export function Sales() {
                           <Button variant="ghost" size="icon" onClick={() => handleView(sale)}>
                             <Eye className="w-4 h-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleDelete(sale.id)}>
+                          <Button variant="ghost" size="icon" onClick={() => setDeleteId(sale.id)}>
                             <Trash2 className="w-4 h-4 text-red-500" />
                           </Button>
                         </div>
@@ -292,7 +310,7 @@ export function Sales() {
                   .map(p => ({
                     value: String(p.id),
                     label: p.name,
-                    sublabel: `₹${p.selling_price.toFixed(2)} · Stock: ${p.quantity} ${p.unit}`,
+                    sublabel: `₹${Number(p.selling_price).toFixed(2)} · Stock: ${p.quantity} ${p.unit}`,
                   }))}
                 value=""
                 onValueChange={(v) => { if (v) addSaleItem(v); }}
@@ -318,7 +336,7 @@ export function Sales() {
                     {saleItems.map((item, index) => (
                       <tr key={index} className="border-t">
                         <td className="py-2 px-3">{item.product_name}</td>
-                        <td className="py-2 px-3">${item.unit_price.toFixed(2)}</td>
+                        <td className="py-2 px-3">₹{Number(item.unit_price).toFixed(2)}</td>
                         <td className="py-2 px-3">
                           <Input
                             type="number"
@@ -328,7 +346,7 @@ export function Sales() {
                             className="w-20 h-8"
                           />
                         </td>
-                        <td className="py-2 px-3 text-right">${item.total_price.toFixed(2)}</td>
+                        <td className="py-2 px-3 text-right">₹{Number(item.total_price).toFixed(2)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -340,11 +358,11 @@ export function Sales() {
             <div className="space-y-2 border-t pt-4">
               <div className="flex justify-between text-sm">
                 <span>Subtotal:</span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>₹{subtotal.toFixed(2)}</span>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Discount ($)</Label>
+                  <Label>Discount (₹)</Label>
                   <Input
                     type="number"
                     value={formData.discount_amount}
@@ -352,7 +370,7 @@ export function Sales() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Tax ($)</Label>
+                  <Label>Tax (₹)</Label>
                   <Input
                     type="number"
                     value={formData.tax_amount}
@@ -362,15 +380,15 @@ export function Sales() {
               </div>
               <div className="flex justify-between text-lg font-bold pt-2">
                 <span>Total:</span>
-                <span>${total.toFixed(2)}</span>
+                <span>₹{total.toFixed(2)}</span>
               </div>
             </div>
 
             {/* Payment Method */}
             <div className="space-y-2">
               <Label>Payment Method</Label>
-              <Select 
-                value={formData.payment_method} 
+              <Select
+                value={formData.payment_method}
                 onValueChange={(value) => setFormData({ ...formData, payment_method: value })}
               >
                 <SelectTrigger>
@@ -380,6 +398,7 @@ export function Sales() {
                   <SelectItem value="cash">Cash</SelectItem>
                   <SelectItem value="card">Card</SelectItem>
                   <SelectItem value="transfer">Bank Transfer</SelectItem>
+                  <SelectItem value="upi">UPI</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -409,7 +428,8 @@ export function Sales() {
       <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Sale Details - {selectedSale?.invoice_number}</DialogTitle>
+            <DialogTitle>Sale Details — {selectedSale?.invoice_number}</DialogTitle>
+            <DialogDescription>Full breakdown of this sale transaction.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="grid grid-cols-2 gap-4 text-sm">
@@ -445,9 +465,9 @@ export function Sales() {
                   {selectedSale?.items?.map((item) => (
                     <tr key={item.id} className="border-t">
                       <td className="py-2 px-3">{item.product_name}</td>
-                      <td className="py-2 px-3">${item.unit_price.toFixed(2)}</td>
+                      <td className="py-2 px-3">₹{Number(item.unit_price).toFixed(2)}</td>
                       <td className="py-2 px-3">{item.quantity}</td>
-                      <td className="py-2 px-3 text-right">${item.total_price.toFixed(2)}</td>
+                      <td className="py-2 px-3 text-right">₹{Number(item.total_price).toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -457,19 +477,19 @@ export function Sales() {
             <div className="space-y-1 text-sm border-t pt-4">
               <div className="flex justify-between">
                 <span>Subtotal:</span>
-                <span>${selectedSale?.total_amount.toFixed(2)}</span>
+                <span>₹{Number(selectedSale?.total_amount).toFixed(2)}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between text-red-600">
                 <span>Discount:</span>
-                <span>-${selectedSale?.discount_amount.toFixed(2)}</span>
+                <span>-₹{Number(selectedSale?.discount_amount).toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span>Tax:</span>
-                <span>${selectedSale?.tax_amount.toFixed(2)}</span>
+                <span>₹{Number(selectedSale?.tax_amount).toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-lg font-bold pt-2">
+              <div className="flex justify-between text-lg font-bold pt-2 border-t">
                 <span>Total:</span>
-                <span>${selectedSale?.net_amount.toFixed(2)}</span>
+                <span>₹{Number(selectedSale?.net_amount).toFixed(2)}</span>
               </div>
             </div>
 
@@ -482,6 +502,24 @@ export function Sales() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* DELETE CONFIRMATION */}
+      <AlertDialog open={deleteId !== null} onOpenChange={(open) => { if (!open) setDeleteId(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Sale?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete the sale record and restore the stock of sold items. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-red-600 hover:bg-red-700">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

@@ -21,10 +21,12 @@ import {
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 import { productsAPI, dashboardAPI } from '@/lib/api';
 import type { Product, LowStockAlert, InventoryTransaction } from '@/types';
 
 export function Inventory() {
+  const { toast } = useToast();
   const [products, setProducts] = useState<Product[]>([]);
   const [lowStockItems, setLowStockItems] = useState<LowStockAlert[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,22 +75,28 @@ export function Inventory() {
       setIsHistoryDialogOpen(true);
     } catch (error) {
       console.error('Failed to load history:', error);
+      toast({ variant: 'destructive', title: 'Failed to load history' });
     }
   }
 
   async function handleSaveAdjustment() {
     if (!selectedProduct) return;
+    if (adjustData.quantity <= 0) {
+      toast({ variant: 'destructive', title: 'Please enter a quantity greater than 0' });
+      return;
+    }
     try {
       await productsAPI.adjustInventory(selectedProduct.id, {
         quantity: adjustData.quantity,
         type: adjustData.type,
         notes: adjustData.notes,
       });
+      toast({ title: 'Stock adjusted successfully' });
       setIsAdjustDialogOpen(false);
       loadData();
     } catch (error) {
       console.error('Failed to adjust stock:', error);
-      alert('Failed to adjust stock: ' + (error as Error).message);
+      toast({ variant: 'destructive', title: 'Failed to adjust stock', description: (error as Error).message });
     }
   }
 
@@ -147,7 +155,7 @@ export function Inventory() {
                       <td className="py-3 px-4 font-bold text-red-600">{item.quantity}</td>
                       <td className="py-3 px-4">{item.min_stock_level}</td>
                       <td className="py-3 px-4">
-                        <Badge 
+                        <Badge
                           variant={item.alert_level === 'out_of_stock' ? 'destructive' : 'default'}
                           className={item.alert_level === 'low' ? 'bg-amber-100 text-amber-800' : ''}
                         >
@@ -155,8 +163,8 @@ export function Inventory() {
                         </Badge>
                       </td>
                       <td className="py-3 px-4 text-right">
-                        <Button 
-                          size="sm" 
+                        <Button
+                          size="sm"
                           onClick={() => {
                             const product = products.find(p => p.id === item.id);
                             if (product) handleAdjustStock(product);
@@ -243,16 +251,16 @@ export function Inventory() {
                         </td>
                         <td className="py-3 px-4 text-right">
                           <div className="flex justify-end gap-2">
-                            <Button 
-                              variant="outline" 
+                            <Button
+                              variant="outline"
                               size="sm"
                               onClick={() => handleAdjustStock(product)}
                             >
                               <TrendingUp className="w-4 h-4 mr-1" />
                               Adjust
                             </Button>
-                            <Button 
-                              variant="ghost" 
+                            <Button
+                              variant="ghost"
                               size="sm"
                               onClick={() => handleViewHistory(product)}
                             >
@@ -275,7 +283,7 @@ export function Inventory() {
       <Dialog open={isAdjustDialogOpen} onOpenChange={setIsAdjustDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Adjust Stock - {selectedProduct?.name}</DialogTitle>
+            <DialogTitle>Adjust Stock — {selectedProduct?.name}</DialogTitle>
             <DialogDescription>Add, remove, or set the stock quantity for this product.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
@@ -285,8 +293,8 @@ export function Inventory() {
             </div>
             <div className="space-y-2">
               <Label>Adjustment Type</Label>
-              <Select 
-                value={adjustData.type} 
+              <Select
+                value={adjustData.type}
                 onValueChange={(value: 'in' | 'out' | 'set') => setAdjustData({ ...adjustData, type: value })}
               >
                 <SelectTrigger>
@@ -319,6 +327,7 @@ export function Inventory() {
               <Input
                 id="quantity"
                 type="number"
+                min="0"
                 value={adjustData.quantity}
                 onChange={(e) => setAdjustData({ ...adjustData, quantity: parseInt(e.target.value) || 0 })}
                 placeholder="Enter quantity"
@@ -349,8 +358,8 @@ export function Inventory() {
       <Dialog open={isHistoryDialogOpen} onOpenChange={setIsHistoryDialogOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Stock History - {selectedProduct?.name}</DialogTitle>
-            <DialogDescription>View all inventory transactions for this product.</DialogDescription>
+            <DialogTitle>Stock History — {selectedProduct?.name}</DialogTitle>
+            <DialogDescription>All inventory transactions recorded for this product.</DialogDescription>
           </DialogHeader>
           <div className="overflow-x-auto max-h-96 overflow-y-auto">
             <table className="w-full">
@@ -378,7 +387,7 @@ export function Inventory() {
                         {new Date(tx.created_at).toLocaleString()}
                       </td>
                       <td className="py-2 px-3">
-                        <Badge 
+                        <Badge
                           variant={tx.type === 'in' ? 'default' : tx.type === 'out' ? 'destructive' : 'secondary'}
                           className={tx.type === 'in' ? 'bg-emerald-100 text-emerald-800' : ''}
                         >

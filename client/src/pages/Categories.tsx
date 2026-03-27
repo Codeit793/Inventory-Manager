@@ -12,17 +12,29 @@ import {
   DialogFooter,
   DialogClose,
 } from '@/components/ui/dialog';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Label } from '@/components/ui/label';
-import { categoriesAPI, productsAPI } from '@/lib/api';
-import type { Category, Product } from '@/types';
+import { useToast } from '@/hooks/use-toast';
+import { categoriesAPI } from '@/lib/api';
+import type { Category } from '@/types';
 
 export function Categories() {
+  const { toast } = useToast();
   const [categories, setCategories] = useState<Category[]>([]);
-  const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [formData, setFormData] = useState({ name: '', description: '' });
+  const [deleteId, setDeleteId] = useState<number | null>(null);
 
   useEffect(() => {
     loadData();
@@ -31,21 +43,13 @@ export function Categories() {
   async function loadData() {
     try {
       setLoading(true);
-      const [categoriesRes, productsRes] = await Promise.all([
-        categoriesAPI.getAll(),
-        productsAPI.getAll(),
-      ]);
+      const categoriesRes = await categoriesAPI.getAll();
       setCategories(categoriesRes.data);
-      setProducts(productsRes.data);
     } catch (error) {
       console.error('Failed to load data:', error);
     } finally {
       setLoading(false);
     }
-  }
-
-  function getProductCount(categoryId: number) {
-    return products.filter(p => p.category_id === categoryId).length;
   }
 
   function handleEdit(category: Category) {
@@ -61,28 +65,37 @@ export function Categories() {
   }
 
   async function handleSave() {
+    if (!formData.name.trim()) {
+      toast({ variant: 'destructive', title: 'Category name is required' });
+      return;
+    }
     try {
       if (editingCategory) {
         await categoriesAPI.update(editingCategory.id, formData);
+        toast({ title: 'Category updated' });
       } else {
         await categoriesAPI.create(formData);
+        toast({ title: 'Category created' });
       }
       setIsDialogOpen(false);
       loadData();
     } catch (error) {
       console.error('Failed to save category:', error);
-      alert('Failed to save category: ' + (error as Error).message);
+      toast({ variant: 'destructive', title: 'Failed to save category', description: (error as Error).message });
     }
   }
 
-  async function handleDelete(id: number) {
-    if (!confirm('Are you sure you want to delete this category?')) return;
+  async function confirmDelete() {
+    if (deleteId === null) return;
     try {
-      await categoriesAPI.delete(id);
+      await categoriesAPI.delete(deleteId);
+      toast({ title: 'Category deleted' });
       loadData();
     } catch (error) {
       console.error('Failed to delete category:', error);
-      alert('Failed to delete category: ' + (error as Error).message);
+      toast({ variant: 'destructive', title: 'Failed to delete category', description: (error as Error).message });
+    } finally {
+      setDeleteId(null);
     }
   }
 
@@ -114,43 +127,40 @@ export function Categories() {
         </Card>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {categories.map((category) => {
-            const productCount = getProductCount(category.id);
-            return (
-              <Card key={category.id} className="hover:shadow-md transition-shadow">
-                <CardContent className="p-6">
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-2">
-                        <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
-                          <Tags className="w-5 h-5 text-emerald-600" />
-                        </div>
-                        <div>
-                          <h3 className="font-semibold text-lg">{category.name}</h3>
-                          <p className="text-sm text-slate-500">
-                            {productCount} product{productCount !== 1 ? 's' : ''}
-                          </p>
-                        </div>
+          {categories.map((category) => (
+            <Card key={category.id} className="hover:shadow-md transition-shadow">
+              <CardContent className="p-6">
+                <div className="flex items-start justify-between">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-10 h-10 bg-emerald-100 rounded-lg flex items-center justify-center">
+                        <Tags className="w-5 h-5 text-emerald-600" />
                       </div>
-                      {category.description && (
-                        <p className="text-sm text-slate-500 mt-2 line-clamp-2">
-                          {category.description}
+                      <div>
+                        <h3 className="font-semibold text-lg">{category.name}</h3>
+                        <p className="text-sm text-slate-500">
+                          {category.product_count ?? 0} product{(category.product_count ?? 0) !== 1 ? 's' : ''}
                         </p>
-                      )}
+                      </div>
                     </div>
-                    <div className="flex gap-1">
-                      <Button variant="ghost" size="icon" onClick={() => handleEdit(category)}>
-                        <Edit2 className="w-4 h-4" />
-                      </Button>
-                      <Button variant="ghost" size="icon" onClick={() => handleDelete(category.id)}>
-                        <Trash2 className="w-4 h-4 text-red-500" />
-                      </Button>
-                    </div>
+                    {category.description && (
+                      <p className="text-sm text-slate-500 mt-2 line-clamp-2">
+                        {category.description}
+                      </p>
+                    )}
                   </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+                  <div className="flex gap-1">
+                    <Button variant="ghost" size="icon" onClick={() => handleEdit(category)}>
+                      <Edit2 className="w-4 h-4" />
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => setDeleteId(category.id)}>
+                      <Trash2 className="w-4 h-4 text-red-500" />
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
         </div>
       )}
 
@@ -193,6 +203,24 @@ export function Categories() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* DELETE CONFIRMATION */}
+      <AlertDialog open={deleteId !== null} onOpenChange={(open) => { if (!open) setDeleteId(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Category?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete the category. Products assigned to this category will become uncategorized.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-red-600 hover:bg-red-700">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

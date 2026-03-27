@@ -13,6 +13,16 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -21,10 +31,12 @@ import {
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Combobox } from '@/components/ui/combobox';
+import { useToast } from '@/hooks/use-toast';
 import { purchasesAPI, productsAPI } from '@/lib/api';
 import type { Purchase, Product, PurchaseItem } from '@/types';
 
 export function Purchases() {
+  const { toast } = useToast();
   const [purchases, setPurchases] = useState<Purchase[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
@@ -32,6 +44,7 @@ export function Purchases() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [isViewDialogOpen, setIsViewDialogOpen] = useState(false);
   const [selectedPurchase, setSelectedPurchase] = useState<Purchase | null>(null);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
   const [purchaseItems, setPurchaseItems] = useState<PurchaseItem[]>([]);
   const [formData, setFormData] = useState({
     supplier_name: '',
@@ -82,16 +95,17 @@ export function Purchases() {
       setIsViewDialogOpen(true);
     } catch (error) {
       console.error('Failed to load purchase details:', error);
+      toast({ variant: 'destructive', title: 'Failed to load purchase details' });
     }
   }
 
   async function handleSave() {
-    try {
-      if (purchaseItems.length === 0) {
-        alert('Please add at least one item');
-        return;
-      }
+    if (purchaseItems.length === 0) {
+      toast({ variant: 'destructive', title: 'Please add at least one item' });
+      return;
+    }
 
+    try {
       await purchasesAPI.create({
         supplier_name: formData.supplier_name,
         supplier_phone: formData.supplier_phone,
@@ -106,11 +120,12 @@ export function Purchases() {
         })),
       });
 
+      toast({ title: 'Purchase order created successfully' });
       setIsDialogOpen(false);
       loadData();
     } catch (error) {
       console.error('Failed to create purchase:', error);
-      alert('Failed to create purchase: ' + (error as Error).message);
+      toast({ variant: 'destructive', title: 'Failed to create purchase', description: (error as Error).message });
     }
   }
 
@@ -120,17 +135,21 @@ export function Purchases() {
       loadData();
     } catch (error) {
       console.error('Failed to update status:', error);
+      toast({ variant: 'destructive', title: 'Failed to update status' });
     }
   }
 
-  async function handleDelete(id: number) {
-    if (!confirm('Are you sure you want to delete this purchase?')) return;
+  async function confirmDelete() {
+    if (deleteId === null) return;
     try {
-      await purchasesAPI.delete(id);
+      await purchasesAPI.delete(deleteId);
+      toast({ title: 'Purchase order deleted' });
       loadData();
     } catch (error) {
       console.error('Failed to delete purchase:', error);
-      alert('Failed to delete purchase: ' + (error as Error).message);
+      toast({ variant: 'destructive', title: 'Failed to delete purchase', description: (error as Error).message });
+    } finally {
+      setDeleteId(null);
     }
   }
 
@@ -253,10 +272,10 @@ export function Purchases() {
                       <td className="py-3 px-4 text-slate-500">
                         {new Date(purchase.created_at).toLocaleDateString()}
                       </td>
-                      <td className="py-3 px-4 font-medium">${purchase.net_amount.toFixed(2)}</td>
+                      <td className="py-3 px-4 font-medium">₹{Number(purchase.net_amount).toFixed(2)}</td>
                       <td className="py-3 px-4">
-                        <Select 
-                          value={purchase.payment_status} 
+                        <Select
+                          value={purchase.payment_status}
                           onValueChange={(value) => handleUpdateStatus(purchase.id, { payment_status: value })}
                         >
                           <SelectTrigger className="w-28 h-8 border-0 bg-transparent p-0">
@@ -272,8 +291,8 @@ export function Purchases() {
                         </Select>
                       </td>
                       <td className="py-3 px-4">
-                        <Select 
-                          value={purchase.delivery_status} 
+                        <Select
+                          value={purchase.delivery_status}
                           onValueChange={(value) => handleUpdateStatus(purchase.id, { delivery_status: value })}
                         >
                           <SelectTrigger className="w-28 h-8 border-0 bg-transparent p-0">
@@ -292,7 +311,7 @@ export function Purchases() {
                           <Button variant="ghost" size="icon" onClick={() => handleView(purchase)}>
                             <Eye className="w-4 h-4" />
                           </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleDelete(purchase.id)}>
+                          <Button variant="ghost" size="icon" onClick={() => setDeleteId(purchase.id)}>
                             <Trash2 className="w-4 h-4 text-red-500" />
                           </Button>
                         </div>
@@ -341,7 +360,7 @@ export function Purchases() {
                 options={products.map(p => ({
                   value: String(p.id),
                   label: p.name,
-                  sublabel: `Cost: ₹${p.purchase_price.toFixed(2)} · SKU: ${p.sku || 'N/A'}`,
+                  sublabel: `Cost: ₹${Number(p.purchase_price).toFixed(2)} · SKU: ${p.sku || 'N/A'}`,
                 }))}
                 value=""
                 onValueChange={(v) => { if (v) addPurchaseItem(v); }}
@@ -385,7 +404,7 @@ export function Purchases() {
                             className="w-20 h-8"
                           />
                         </td>
-                        <td className="py-2 px-3 text-right">${item.total_price.toFixed(2)}</td>
+                        <td className="py-2 px-3 text-right">₹{Number(item.total_price).toFixed(2)}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -397,11 +416,11 @@ export function Purchases() {
             <div className="space-y-2 border-t pt-4">
               <div className="flex justify-between text-sm">
                 <span>Subtotal:</span>
-                <span>${subtotal.toFixed(2)}</span>
+                <span>₹{subtotal.toFixed(2)}</span>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>Discount ($)</Label>
+                  <Label>Discount (₹)</Label>
                   <Input
                     type="number"
                     value={formData.discount_amount}
@@ -409,7 +428,7 @@ export function Purchases() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Tax ($)</Label>
+                  <Label>Tax (₹)</Label>
                   <Input
                     type="number"
                     value={formData.tax_amount}
@@ -419,15 +438,15 @@ export function Purchases() {
               </div>
               <div className="flex justify-between text-lg font-bold pt-2">
                 <span>Total:</span>
-                <span>${total.toFixed(2)}</span>
+                <span>₹{total.toFixed(2)}</span>
               </div>
             </div>
 
             {/* Payment Status */}
             <div className="space-y-2">
               <Label>Payment Status</Label>
-              <Select 
-                value={formData.payment_status} 
+              <Select
+                value={formData.payment_status}
                 onValueChange={(value) => setFormData({ ...formData, payment_status: value })}
               >
                 <SelectTrigger>
@@ -465,7 +484,8 @@ export function Purchases() {
       <Dialog open={isViewDialogOpen} onOpenChange={setIsViewDialogOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Purchase Details - {selectedPurchase?.purchase_order_number}</DialogTitle>
+            <DialogTitle>Purchase Details — {selectedPurchase?.purchase_order_number}</DialogTitle>
+            <DialogDescription>Full breakdown of this purchase order.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="grid grid-cols-2 gap-4 text-sm">
@@ -501,9 +521,9 @@ export function Purchases() {
                   {selectedPurchase?.items?.map((item) => (
                     <tr key={item.id} className="border-t">
                       <td className="py-2 px-3">{item.product_name}</td>
-                      <td className="py-2 px-3">${item.unit_price.toFixed(2)}</td>
+                      <td className="py-2 px-3">₹{Number(item.unit_price).toFixed(2)}</td>
                       <td className="py-2 px-3">{item.quantity}</td>
-                      <td className="py-2 px-3 text-right">${item.total_price.toFixed(2)}</td>
+                      <td className="py-2 px-3 text-right">₹{Number(item.total_price).toFixed(2)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -513,19 +533,19 @@ export function Purchases() {
             <div className="space-y-1 text-sm border-t pt-4">
               <div className="flex justify-between">
                 <span>Subtotal:</span>
-                <span>${selectedPurchase?.total_amount.toFixed(2)}</span>
+                <span>₹{Number(selectedPurchase?.total_amount).toFixed(2)}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between text-red-600">
                 <span>Discount:</span>
-                <span>-${selectedPurchase?.discount_amount.toFixed(2)}</span>
+                <span>-₹{Number(selectedPurchase?.discount_amount).toFixed(2)}</span>
               </div>
               <div className="flex justify-between">
                 <span>Tax:</span>
-                <span>${selectedPurchase?.tax_amount.toFixed(2)}</span>
+                <span>₹{Number(selectedPurchase?.tax_amount).toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-lg font-bold pt-2">
+              <div className="flex justify-between text-lg font-bold pt-2 border-t">
                 <span>Total:</span>
-                <span>${selectedPurchase?.net_amount.toFixed(2)}</span>
+                <span>₹{Number(selectedPurchase?.net_amount).toFixed(2)}</span>
               </div>
             </div>
 
@@ -538,6 +558,24 @@ export function Purchases() {
           </div>
         </DialogContent>
       </Dialog>
+
+      {/* DELETE CONFIRMATION */}
+      <AlertDialog open={deleteId !== null} onOpenChange={(open) => { if (!open) setDeleteId(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Purchase Order?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete the purchase order. Stock that was added by this purchase will not be reversed. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-red-600 hover:bg-red-700">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }

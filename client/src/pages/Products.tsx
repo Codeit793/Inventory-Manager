@@ -14,6 +14,16 @@ import {
   DialogFooter,
 } from '@/components/ui/dialog';
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -22,12 +32,14 @@ import {
 } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Combobox } from '@/components/ui/combobox';
+import { useToast } from '@/hooks/use-toast';
 import { productsAPI, categoriesAPI } from '@/lib/api';
 import type { Product, Category } from '@/types';
 
 const UNIT_OPTIONS = ['pcs', 'kg', 'g', 'lb', 'oz', 'bottle', 'can', 'pack', 'box', 'loaf', 'dozen', 'liter', 'ml'];
 
 export function Products() {
+  const { toast } = useToast();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,6 +49,7 @@ export function Products() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [saving, setSaving] = useState(false);
+  const [deleteId, setDeleteId] = useState<number | null>(null);
 
   const emptyForm = {
     name: '',
@@ -116,7 +129,7 @@ export function Products() {
 
   async function handleSave() {
     if (!formData.name.trim()) {
-      alert('Product name is required');
+      toast({ variant: 'destructive', title: 'Product name is required' });
       return;
     }
     setSaving(true);
@@ -135,26 +148,32 @@ export function Products() {
       };
       if (editingProduct) {
         await productsAPI.update(editingProduct.id, payload);
+        toast({ title: 'Product updated successfully' });
       } else {
         await productsAPI.create(payload);
+        toast({ title: 'Product added successfully' });
       }
       setIsDialogOpen(false);
       loadData();
     } catch (error) {
       console.error('Save failed:', error);
-      alert('Failed to save product: ' + (error as Error).message);
+      toast({ variant: 'destructive', title: 'Failed to save product', description: (error as Error).message });
     } finally {
       setSaving(false);
     }
   }
 
-  async function handleDelete(id: number) {
-    if (!confirm('Delete this product?')) return;
+  async function confirmDelete() {
+    if (deleteId === null) return;
     try {
-      await productsAPI.delete(id);
+      await productsAPI.delete(deleteId);
+      toast({ title: 'Product deleted' });
       loadData();
     } catch (error) {
       console.error('Delete failed:', error);
+      toast({ variant: 'destructive', title: 'Failed to delete product', description: (error as Error).message });
+    } finally {
+      setDeleteId(null);
     }
   }
 
@@ -281,7 +300,7 @@ export function Products() {
                           <Button size="icon" variant="ghost" onClick={() => handleEdit(product)} data-testid={`button-edit-product-${product.id}`}>
                             <Edit2 className="w-4 h-4" />
                           </Button>
-                          <Button size="icon" variant="ghost" onClick={() => handleDelete(product.id)} data-testid={`button-delete-product-${product.id}`}>
+                          <Button size="icon" variant="ghost" onClick={() => setDeleteId(product.id)} data-testid={`button-delete-product-${product.id}`}>
                             <Trash2 className="w-4 h-4 text-red-500" />
                           </Button>
                         </div>
@@ -306,7 +325,6 @@ export function Products() {
           </DialogHeader>
 
           <div className="grid grid-cols-2 gap-4 py-2">
-            {/* Name */}
             <div className="col-span-2 space-y-1">
               <Label htmlFor="prod-name">Product Name <span className="text-red-500">*</span></Label>
               <Input
@@ -318,7 +336,6 @@ export function Products() {
               />
             </div>
 
-            {/* SKU */}
             <div className="space-y-1">
               <Label htmlFor="prod-sku">SKU</Label>
               <Input
@@ -330,7 +347,6 @@ export function Products() {
               />
             </div>
 
-            {/* Barcode */}
             <div className="space-y-1">
               <Label htmlFor="prod-barcode">Barcode</Label>
               <Input
@@ -342,7 +358,6 @@ export function Products() {
               />
             </div>
 
-            {/* Category */}
             <div className="space-y-1">
               <Label>Category</Label>
               <Combobox
@@ -355,7 +370,6 @@ export function Products() {
               />
             </div>
 
-            {/* Unit */}
             <div className="space-y-1">
               <Label>Unit</Label>
               <Select value={formData.unit} onValueChange={(v) => setFormData({ ...formData, unit: v })}>
@@ -370,7 +384,6 @@ export function Products() {
               </Select>
             </div>
 
-            {/* Purchase Price */}
             <div className="space-y-1">
               <Label htmlFor="prod-cost">Purchase Price (₹)</Label>
               <Input
@@ -384,7 +397,6 @@ export function Products() {
               />
             </div>
 
-            {/* Selling Price */}
             <div className="space-y-1">
               <Label htmlFor="prod-price">Selling Price (₹)</Label>
               <Input
@@ -398,7 +410,6 @@ export function Products() {
               />
             </div>
 
-            {/* Quantity */}
             <div className="space-y-1">
               <Label htmlFor="prod-qty">Initial Quantity</Label>
               <Input
@@ -411,7 +422,6 @@ export function Products() {
               />
             </div>
 
-            {/* Min Stock */}
             <div className="space-y-1">
               <Label htmlFor="prod-min">Min Stock Level</Label>
               <Input
@@ -424,7 +434,6 @@ export function Products() {
               />
             </div>
 
-            {/* Max Stock */}
             <div className="space-y-1">
               <Label htmlFor="prod-max">Max Stock Level</Label>
               <Input
@@ -437,7 +446,6 @@ export function Products() {
               />
             </div>
 
-            {/* Supplier */}
             <div className="space-y-1">
               <Label htmlFor="prod-supplier">Supplier</Label>
               <Input
@@ -449,7 +457,6 @@ export function Products() {
               />
             </div>
 
-            {/* Expiry Date */}
             <div className="space-y-1">
               <Label htmlFor="prod-expiry">Expiry Date</Label>
               <Input
@@ -461,7 +468,6 @@ export function Products() {
               />
             </div>
 
-            {/* Description */}
             <div className="col-span-2 space-y-1">
               <Label htmlFor="prod-desc">Description</Label>
               <Textarea
@@ -490,6 +496,24 @@ export function Products() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* DELETE CONFIRMATION */}
+      <AlertDialog open={deleteId !== null} onOpenChange={(open) => { if (!open) setDeleteId(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Product?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This will permanently delete the product and its inventory history. This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete} className="bg-red-600 hover:bg-red-700">
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
