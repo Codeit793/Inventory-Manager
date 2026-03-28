@@ -1,0 +1,107 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K3:48:45 AM [express] serving on port 5000
+3:48:49 AM [express] GET /api/dashboard/low-stock 200 in 50ms :: {"success":true,"data":[]}
+3:48:49 AM [express] GET /api/dashboard/stats 200 in 63ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:48:49 AM [express] GET /api/dashboard/category-distribution 200 in 56ms :: {"success":true,"data":[]}
+3:48:49 AM [express] GET /api/dashboard/sales-chart 304 in 59ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:48:49 AM [express] GET /api/dashboard/top-products 200 in 55ms :: {"success":true,"data":[]}
+3:48:53 AM [express] GET /api/dashboard/stats 200 in 8ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:48:53 AM [express] GET /api/dashboard/top-products 200 in 4ms :: {"success":true,"data":[]}
+3:48:53 AM [express] GET /api/dashboard/category-distribution 200 in 5ms :: {"success":true,"data":[]}
+3:48:53 AM [express] GET /api/dashboard/low-stock 200 in 7ms :: {"success":true,"data":[]}
+3:48:53 AM [express] GET /api/dashboard/sales-chart 200 in 11ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:49:22 AM [express] GET /api/categories 200 in 21ms :: {"success":true,"data":[]}
+3:49:22 AM [express] GET /api/products 200 in 25ms :: {"success":true,"data":[]}
+3:49:22 AM [express] GET /api/categories 304 in 4ms :: {"success":true,"data":[]}
+3:49:22 AM [express] GET /api/products 304 in 4ms :: {"success":true,"data":[]}
+3:49:56 AM [express] GET /api/dashboard/sales-chart 304 in 29ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:49:56 AM [express] GET /api/dashboard/category-distribution 304 in 30ms :: {"success":true,"data":[]}
+3:49:56 AM [express] GET /api/dashboard/low-stock 304 in 36ms :: {"success":true,"data":[]}
+3:49:56 AM [express] GET /api/dashboard/stats 304 in 37ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:49:56 AM [express] GET /api/dashboard/top-products 304 in 34ms :: {"success":true,"data":[]}
+3:49:57 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:49:57 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:49:58 AM [express] GET /api/products 304 in 3ms :: {"success":true,"data":[]}
+3:49:58 AM [express] GET /api/categories 304 in 4ms :: {"success":true,"data":[]}
+3:49:58 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:49:59 AM [express] GET /api/dashboard/low-stock 304 in 2ms :: {"success":true,"data":[]}
+3:49:59 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:49:59 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:49:59 AM [express] GET /api/sales 304 in 3ms :: {"success":true,"data":[]}
+3:50:00 AM [express] GET /api/purchases 304 in 2ms :: {"success":true,"data":[]}
+3:50:00 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:50:01 AM [express] GET /api/sales 304 in 1ms :: {"success":true,"data":[]}
+3:50:01 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:50:02 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:50:02 AM [express] GET /api/dashboard/low-stock 304 in 3ms :: {"success":true,"data":[]}
+3:50:02 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:50:03 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:50:03 AM [express] GET /api/categories 304 in 5ms :: {"success":true,"data":[]}
+3:50:03 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:50:03 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:50:03 AM [express] GET /api/dashboard/stats 304 in 3ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:50:03 AM [express] GET /api/dashboard/low-stock 304 in 4ms :: {"success":true,"data":[]}
+3:50:03 AM [express] GET /api/dashboard/sales-chart 304 in 5ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:50:03 AM [express] GET /api/dashboard/top-products 304 in 5ms :: {"success":true,"data":[]}
+3:50:03 AM [express] GET /api/dashboard/category-distribution 304 in 7ms :: {"success":true,"data":[]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m4:07:50 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Dashboard.tsx[22m
+4:07:52 AM [express] GET /api/dashboard/category-distribution 304 in 36ms :: {"success":true,"data":[]}
+4:07:52 AM [express] GET /api/dashboard/sales-chart 304 in 38ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+4:07:52 AM [express] GET /api/dashboard/top-products 304 in 58ms :: {"success":true,"data":[]}
+4:07:52 AM [express] GET /api/dashboard/low-stock 304 in 6ms :: {"success":true,"data":[]}
+4:07:52 AM [express] GET /api/dashboard/stats 304 in 69ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+4:08:00 AM [express] GET /api/products 304 in 3ms :: {"success":true,"data":[]}
+4:08:00 AM [express] GET /api/categories 304 in 2ms :: {"success":true,"data":[]}
+4:08:00 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+4:08:00 AM [express] GET /api/categories 304 in 3ms :: {"success":true,"data":[]}
+4:08:00 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+4:08:01 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+4:08:01 AM [express] GET /api/dashboard/low-stock 304 in 2ms :: {"success":true,"data":[]}
+4:08:02 AM [express] GET /api/sales 304 in 5ms :: {"success":true,"data":[]}
+4:08:02 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+4:08:02 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+4:08:02 AM [express] GET /api/purchases 304 in 7ms :: {"success":true,"data":[]}
+4:08:03 AM [express] GET /api/dashboard/low-stock 304 in 1ms :: {"success":true,"data":[]}
+4:08:03 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+4:08:03 AM [express] GET /api/categories 304 in 2ms :: {"success":true,"data":[]}
+4:08:04 AM [express] GET /api/dashboard/category-distribution 304 in 3ms :: {"success":true,"data":[]}
+4:08:04 AM [express] GET /api/dashboard/low-stock 304 in 2ms :: {"success":true,"data":[]}
+4:08:04 AM [express] GET /api/dashboard/sales-chart 304 in 23ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+4:08:04 AM [express] GET /api/dashboard/top-products 304 in 26ms :: {"success":true,"data":[]}
+4:08:04 AM [express] GET /api/dashboard/stats 304 in 33ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+4:08:05 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+4:08:05 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+4:08:05 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+4:08:05 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+4:08:06 AM [express] GET /api/dashboard/top-products 304 in 5ms :: {"success":true,"data":[]}
+4:08:06 AM [express] GET /api/dashboard/low-stock 304 in 4ms :: {"success":true,"data":[]}
+4:08:06 AM [express] GET /api/dashboard/sales-chart 304 in 13ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+4:08:06 AM [express] GET /api/dashboard/category-distribution 304 in 13ms :: {"success":true,"data":[]}
+4:08:06 AM [express] GET /api/dashboard/stats 304 in 24ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+4:08:15 AM [express] GET /api/categories 304 in 2ms :: {"success":true,"data":[]}

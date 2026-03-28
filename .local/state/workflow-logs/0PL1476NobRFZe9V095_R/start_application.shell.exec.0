@@ -1,0 +1,238 @@
+[1G[0K⠙[1G[0K
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K⠙[1G[0K3:40:37 AM [express] serving on port 5000
+3:40:41 AM [express] GET /api/dashboard/low-stock 304 in 37ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","quantity":0,"min_stock_level":10,"category_name":"Streaking","alert_level":"out_of_stock"}]}
+3:40:41 AM [express] GET /api/dashboard/top-products 304 in 44ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","total_sold":0,"total_revenue":"0"}]}
+3:40:41 AM [express] GET /api/dashboard/category-distribution 304 in 47ms :: {"success":true,"data":[{"category":"Streaking","product_count":1,"total_quantity":0,"inventory_value":"0.00"}]}
+3:40:41 AM [express] GET /api/dashboard/stats 304 in 42ms :: {"success":true,"data":{"total_products":1,"inventory_value":0,"total_categories":1,"low_stock_products":1,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:40:41 AM [express] GET /api/dashboard/sales-chart 200 in 45ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:40:46 AM [express] GET /api/products 200 in 5ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:40:46 AM [express] GET /api/dashboard/low-stock 304 in 5ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","quantity":0,"min_stock_level":10,"category_name":"Streaking","alert_level":"out_of_stock"}]}
+3:40:50 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:40:50 AM [express] GET /api/dashboard/low-stock 304 in 7ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","quantity":0,"min_stock_level":10,"category_name":"Streaking","alert_level":"out_of_stock"}]}
+3:41:04 AM [express] GET /api/categories 200 in 14ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":1}]}
+3:41:04 AM [express] GET /api/products 304 in 12ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:41:06 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:41:06 AM [express] GET /api/categories 304 in 2ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":1}]}
+3:41:06 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:41:06 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":1}]}
+3:41:20 AM [express] POST /api/products 201 in 18ms :: {"success":true,"data":{"id":2,"name":"a","sku":null,"barcode":null,"category_id":1,"description":null,"unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-27T03:41:20.820Z","updated_at":"2026-03-27T03:41:20.820Z"}}
+3:41:21 AM [express] GET /api/categories 200 in 3ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":2}]}
+3:41:21 AM [express] GET /api/products 200 in 17ms :: {"success":true,"data":[{"id":2,"name":"a","sku":null,"barcode":null,"category_id":1,"description":null,"unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-27T03:41:20.820Z","updated_at":"2026-03-27T03:41:20.820Z","category_name":"Streaking"},{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:42:43 AM [express] GET /api/products 200 in 29ms :: {"success":true,"data":[{"id":2,"name":"a","sku":null,"barcode":null,"category_id":1,"description":null,"unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-27T03:41:20.820Z","updated_at":"2026-03-27T03:41:20.820Z","category_name":"Streaking"},{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:42:43 AM [express] GET /api/categories 200 in 40ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":2}]}
+3:42:43 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[{"id":2,"name":"a","sku":null,"barcode":null,"category_id":1,"description":null,"unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-27T03:41:20.820Z","updated_at":"2026-03-27T03:41:20.820Z","category_name":"Streaking"},{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:42:43 AM [express] GET /api/categories 304 in 2ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":2}]}
+3:42:46 AM [express] GET /api/dashboard/category-distribution 200 in 7ms :: {"success":true,"data":[{"category":"Streaking","product_count":2,"total_quantity":0,"inventory_value":"0.00"}]}
+3:42:46 AM [express] GET /api/dashboard/low-stock 200 in 9ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","quantity":0,"min_stock_level":10,"category_name":"Streaking","alert_level":"out_of_stock"},{"id":2,"name":"a","sku":null,"quantity":0,"min_stock_level":10,"category_name":"Streaking","alert_level":"out_of_stock"}]}
+3:42:46 AM [express] GET /api/dashboard/sales-chart 200 in 26ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:42:46 AM [express] GET /api/dashboard/top-products 200 in 22ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","total_sold":0,"total_revenue":"0"},{"id":2,"name":"a","sku":null,"total_sold":0,"total_revenue":"0"}]}
+3:42:46 AM [express] GET /api/dashboard/stats 200 in 35ms :: {"success":true,"data":{"total_products":2,"inventory_value":0,"total_categories":1,"low_stock_products":2,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m3:44:56 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Products.tsx[22m
+[2m3:44:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ new dependencies optimized: [33m@radix-ui/react-alert-dialog[32m[39m
+[2m3:44:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ optimized dependencies changed. reloading[39m
+3:45:03 AM [express] GET /api/products 304 in 15ms :: {"success":true,"data":[{"id":2,"name":"a","sku":null,"barcode":null,"category_id":1,"description":null,"unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-27T03:41:20.820Z","updated_at":"2026-03-27T03:41:20.820Z","category_name":"Streaking"},{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:45:03 AM [express] GET /api/categories 304 in 18ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":2}]}
+3:45:03 AM [express] GET /api/categories 304 in 3ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":2}]}
+3:45:03 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[{"id":2,"name":"a","sku":null,"barcode":null,"category_id":1,"description":null,"unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-27T03:41:20.820Z","updated_at":"2026-03-27T03:41:20.820Z","category_name":"Streaking"},{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:45:04 AM [express] GET /api/dashboard/top-products 304 in 2ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","total_sold":0,"total_revenue":"0"},{"id":2,"name":"a","sku":null,"total_sold":0,"total_revenue":"0"}]}
+3:45:04 AM [express] GET /api/dashboard/sales-chart 304 in 5ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:45:04 AM [express] GET /api/dashboard/stats 304 in 21ms :: {"success":true,"data":{"total_products":2,"inventory_value":0,"total_categories":1,"low_stock_products":2,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:45:04 AM [express] GET /api/dashboard/category-distribution 304 in 5ms :: {"success":true,"data":[{"category":"Streaking","product_count":2,"total_quantity":0,"inventory_value":"0.00"}]}
+3:45:04 AM [express] GET /api/dashboard/low-stock 304 in 8ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","quantity":0,"min_stock_level":10,"category_name":"Streaking","alert_level":"out_of_stock"},{"id":2,"name":"a","sku":null,"quantity":0,"min_stock_level":10,"category_name":"Streaking","alert_level":"out_of_stock"}]}
+3:45:14 AM [express] GET /api/products 304 in 17ms :: {"success":true,"data":[{"id":2,"name":"a","sku":null,"barcode":null,"category_id":1,"description":null,"unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-27T03:41:20.820Z","updated_at":"2026-03-27T03:41:20.820Z","category_name":"Streaking"},{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:45:14 AM [express] GET /api/categories 304 in 20ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":2}]}
+3:45:14 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[{"id":2,"name":"a","sku":null,"barcode":null,"category_id":1,"description":null,"unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-27T03:41:20.820Z","updated_at":"2026-03-27T03:41:20.820Z","category_name":"Streaking"},{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:45:14 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":2}]}
+3:45:22 AM [express] DELETE /api/products/2 200 in 32ms :: {"success":true,"message":"Product deleted"}
+3:45:22 AM [express] GET /api/products 200 in 1ms :: {"success":true,"data":[{"id":1,"name":"sasdddsa","sku":"dsd-02","barcode":"616325955623652026","category_id":1,"description":"","unit":"pcs","purchase_price":"0.00","selling_price":"0.00","quantity":0,"min_stock_level":10,"max_stock_level":100,"expiry_date":null,"supplier":null,"is_active":true,"created_at":"2026-03-26T11:11:23.262Z","updated_at":"2026-03-26T11:12:08.458Z","category_name":"Streaking"}]}
+3:45:22 AM [express] GET /api/categories 200 in 2ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":1}]}
+3:45:24 AM [express] DELETE /api/products/1 200 in 5ms :: {"success":true,"message":"Product deleted"}
+3:45:24 AM [express] GET /api/products 200 in 2ms :: {"success":true,"data":[]}
+3:45:24 AM [express] GET /api/categories 200 in 1ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":0}]}
+3:45:26 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:45:26 AM [express] GET /api/dashboard/low-stock 200 in 2ms :: {"success":true,"data":[]}
+3:45:27 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:45:27 AM [express] GET /api/sales 304 in 6ms :: {"success":true,"data":[]}
+3:45:28 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:45:28 AM [express] GET /api/purchases 304 in 3ms :: {"success":true,"data":[]}
+3:45:29 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:45:29 AM [express] GET /api/dashboard/low-stock 304 in 2ms :: {"success":true,"data":[]}
+3:45:30 AM [express] GET /api/products 304 in 5ms :: {"success":true,"data":[]}
+3:45:30 AM [express] GET /api/categories 304 in 9ms :: {"success":true,"data":[{"id":1,"name":"Streaking","description":null,"created_at":"2026-03-26T11:11:58.238Z","updated_at":"2026-03-26T11:11:58.238Z","product_count":0}]}
+3:45:33 AM [express] DELETE /api/categories/1 200 in 4ms :: {"success":true,"message":"Category deleted"}
+3:45:33 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:45:33 AM [express] GET /api/categories 200 in 2ms :: {"success":true,"data":[]}
+3:45:35 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:45:35 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:45:35 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:45:35 AM [express] GET /api/categories 304 in 3ms :: {"success":true,"data":[]}
+3:45:35 AM [express] GET /api/dashboard/sales-chart 304 in 5ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:45:35 AM [express] GET /api/dashboard/top-products 200 in 9ms :: {"success":true,"data":[]}
+3:45:35 AM [express] GET /api/dashboard/category-distribution 200 in 7ms :: {"success":true,"data":[]}
+3:45:35 AM [express] GET /api/dashboard/stats 200 in 32ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:45:35 AM [express] GET /api/dashboard/low-stock 304 in 21ms :: {"success":true,"data":[]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m3:45:59 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Sales.tsx[22m
+3:46:01 AM [express] GET /api/dashboard/stats 304 in 74ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:46:01 AM [express] GET /api/dashboard/low-stock 304 in 106ms :: {"success":true,"data":[]}
+3:46:01 AM [express] GET /api/dashboard/sales-chart 304 in 87ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:46:01 AM [express] GET /api/dashboard/top-products 304 in 92ms :: {"success":true,"data":[]}
+3:46:01 AM [express] GET /api/dashboard/category-distribution 304 in 130ms :: {"success":true,"data":[]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m3:47:07 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Purchases.tsx[22m
+3:47:25 AM [express] GET /api/products 304 in 12ms :: {"success":true,"data":[]}
+3:47:25 AM [express] GET /api/categories 304 in 15ms :: {"success":true,"data":[]}
+3:47:25 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:47:25 AM [express] GET /api/categories 304 in 5ms :: {"success":true,"data":[]}
+3:47:29 AM [express] GET /api/sales 304 in 2ms :: {"success":true,"data":[]}
+3:47:29 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:47:31 AM [express] GET /api/purchases 304 in 2ms :: {"success":true,"data":[]}
+3:47:31 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:47:33 AM [express] GET /api/sales 304 in 1ms :: {"success":true,"data":[]}
+3:47:33 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:47:34 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:47:34 AM [express] GET /api/dashboard/low-stock 304 in 4ms :: {"success":true,"data":[]}
+3:47:35 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:47:35 AM [express] GET /api/products 304 in 3ms :: {"success":true,"data":[]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m3:47:36 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Categories.tsx[22m
+3:47:36 AM [express] GET /api/categories 304 in 2ms :: {"success":true,"data":[]}
+3:47:36 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:47:36 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:47:36 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:47:36 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:47:37 AM [express] GET /api/dashboard/sales-chart 304 in 8ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:47:37 AM [express] GET /api/dashboard/top-products 304 in 4ms :: {"success":true,"data":[]}
+3:47:37 AM [express] GET /api/dashboard/category-distribution 304 in 5ms :: {"success":true,"data":[]}
+3:47:37 AM [express] GET /api/dashboard/stats 304 in 35ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:47:37 AM [express] GET /api/dashboard/low-stock 304 in 25ms :: {"success":true,"data":[]}
+3:47:37 AM [express] GET /api/products 304 in 2ms :: {"success":true,"data":[]}
+3:47:37 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:47:37 AM [express] GET /api/products 304 in 1ms :: {"success":true,"data":[]}
+3:47:37 AM [express] GET /api/categories 304 in 1ms :: {"success":true,"data":[]}
+3:47:39 AM [express] GET /api/dashboard/stats 304 in 3ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}
+3:47:39 AM [express] GET /api/dashboard/category-distribution 304 in 4ms :: {"success":true,"data":[]}
+3:47:39 AM [express] GET /api/dashboard/low-stock 304 in 4ms :: {"success":true,"data":[]}
+3:47:39 AM [express] GET /api/dashboard/top-products 304 in 3ms :: {"success":true,"data":[]}
+3:47:39 AM [express] GET /api/dashboard/sales-chart 304 in 3ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m3:48:29 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/pages/Inventory.tsx[22m
+3:48:30 AM [express] GET /api/dashboard/sales-chart 304 in 33ms :: {"success":true,"data":[{"date":"Mar 21","orders":0,"revenue":"0"},{"date":"Mar 22","orders":0,"revenue":"0"},{"date":"Mar 23","orders":0,"revenue":"0"},{"date":"Mar 24","orders":0,"revenue":"0"},{"date":"Mar 25","orders":0,"revenue":"0"},{"date":"Mar 26","orders":0,"revenue":"0"},{"date":"Mar 27","orders":0,"revenue":"0"}]}
+3:48:30 AM [express] GET /api/dashboard/top-products 304 in 35ms :: {"success":true,"data":[]}
+3:48:30 AM [express] GET /api/dashboard/low-stock 304 in 38ms :: {"success":true,"data":[]}
+3:48:30 AM [express] GET /api/dashboard/category-distribution 304 in 44ms :: {"success":true,"data":[]}
+3:48:30 AM [express] GET /api/dashboard/stats 304 in 47ms :: {"success":true,"data":{"total_products":0,"inventory_value":0,"total_categories":0,"low_stock_products":0,"today_sales":{"count":0,"total":0},"week_sales":{"count":0,"total":0},"month_sales":{"count":0,"total":0},"recent_transactions":[]}}

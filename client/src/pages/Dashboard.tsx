@@ -166,7 +166,7 @@ export function Dashboard() {
                 />
                 <YAxis />
                 <Tooltip 
-                  formatter={(value: number) => [`$${value.toFixed(2)}`, 'Revenue']}
+                  formatter={(value) => [`$${Number(value).toFixed(2)}`, 'Revenue']}
                   labelFormatter={(label) => new Date(label).toLocaleDateString()}
                 />
                 <Line 
